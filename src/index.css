@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 20% 6%;
+    --foreground: 180 10% 92%;
+
+    --card: 200 18% 10%;
+    --card-foreground: 180 10% 92%;
+
+    --popover: 200 18% 10%;
+    --popover-foreground: 180 10% 92%;
+
+    --primary: 174 72% 52%;
+    --primary-foreground: 200 20% 6%;
+
+    --secondary: 200 15% 15%;
+    --secondary-foreground: 180 10% 85%;
+
+    --muted: 200 12% 14%;
+    --muted-foreground: 200 10% 55%;
+
+    --accent: 174 72% 52%;
+    --accent-foreground: 200 20% 6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 15% 18%;
+    --input: 200 15% 18%;
+    --ring: 174 72% 52%;
+
+    --radius: 0.75rem;
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --glow-primary: 0 0 40px hsl(174 72% 52% / 0.3);
+    --glow-strong: 0 0 80px hsl(174 72% 52% / 0.2), 0 0 120px hsl(174 72% 52% / 0.1);
+
+    --sidebar-background: 200 18% 10%;
+    --sidebar-foreground: 180 10% 92%;
+    --sidebar-primary: 174 72% 52%;
+    --sidebar-primary-foreground: 200 20% 6%;
+    --sidebar-accent: 200 15% 15%;
+    --sidebar-accent-foreground: 180 10% 85%;
+    --sidebar-border: 200 15% 18%;
+    --sidebar-ring: 174 72% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(174 72% 52%), hsl(174 72% 72%));
+  }
+
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .glow-border {
+    box-shadow: var(--glow-primary);
+  }
+
+  .hero-gradient {
+    background: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(174 72% 52% / 0.15), transparent);
+  }
+
+  .section-gradient {
+    background: radial-gradient(ellipse 60% 40% at 50% 100%, hsl(174 72% 52% / 0.08), transparent);
+  }
+}
